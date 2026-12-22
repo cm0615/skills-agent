@@ -1,0 +1,35 @@
+name: 카드뉴스 주문
+description: 주제를 적으면 카드뉴스 이미지 8장을 만들어 이 이슈에 댓글로 올립니다.
+title: "[카드뉴스] "
+body:
+  - type: markdown
+    attributes:
+      value: 저장소 소유자가 등록한 주문만 제작합니다. 제목의 `[카드뉴스]`는 지우지 마세요.
+  - type: input
+    id: topic
+    attributes:
+      label: 주제
+      placeholder: 커피는 몇 시까지 마셔도 될까
+    validations:
+      required: true
+  - type: input
+    id: audience
+    attributes:
+      label: 대상 독자
+      placeholder: 비워 두면 일반 성인
+  - type: dropdown
+    id: tone
+    attributes:
+      label: 말투
+      options:
+        - 친근한 존댓말
+        - 차분하고 전문적인 존댓말
+        - 가볍고 재미있는 말투
+      default: 0
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 추가 요청
+      placeholder: 꼭 넣을 내용, 빼야 할 내용, 색상(파랑/초록/자주) 등

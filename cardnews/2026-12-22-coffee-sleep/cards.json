@@ -1,0 +1,103 @@
+{
+  "topic": "커피는 몇 시까지 마셔도 될까",
+  "message": "커피 한 잔은 잠들기 9시간 전까지 마시자",
+  "palette": "forest",
+  "sources": [
+    {
+      "name": "Sleep Foundation",
+      "title": "Caffeine and Sleep",
+      "url": "https://www.sleepfoundation.org/nutrition/caffeine-and-sleep"
+    },
+    {
+      "name": "Sleep Medicine Reviews(2023)",
+      "title": "The effect of caffeine on subsequent sleep: A systematic review and meta-analysis",
+      "url": "https://eprints.leedsbeckett.ac.uk/id/eprint/9625"
+    },
+    {
+      "name": "미국수면의학회",
+      "title": "Late afternoon and early evening caffeine can disrupt sleep at night",
+      "url": "https://aasm.org/late-afternoon-and-early-evening-caffeine-can-disrupt-sleep-at-night/"
+    },
+    {
+      "name": "식품의약품안전처",
+      "title": "식품통계로 알아보는 음료류 이야기",
+      "url": "https://www.mfds.go.kr/brd/m_629/view.do?seq=28"
+    },
+    {
+      "name": "SLEEP(2024)",
+      "title": "Dose and timing effects of caffeine on subsequent sleep: a randomized clinical crossover trial",
+      "url": "https://academic.oup.com/sleep/article/48/4/zsae230/7815486"
+    }
+  ],
+  "cards": [
+    {
+      "type": "cover",
+      "title": "커피는 몇 시까지 마셔도 될까요?",
+      "body": "밤잠을 지키는 커피 마감 시간을 연구 결과로 알아봤어요.",
+      "sources": []
+    },
+    {
+      "type": "point",
+      "title": "카페인은 졸음 신호를 막아요",
+      "body": "깨어 있는 동안 뇌에는 잠을 부르는 아데노신이 쌓여요. 카페인은 이 물질이 작용하는 자리를 막습니다.",
+      "sources": [
+        1
+      ]
+    },
+    {
+      "type": "number",
+      "value": "45분",
+      "title": "카페인을 먹으면 줄어드는 잠",
+      "body": "연구 24편을 종합한 평균이에요. 잠드는 데도 9분이 더 걸렸습니다.",
+      "sources": [
+        2
+      ]
+    },
+    {
+      "type": "point",
+      "title": "못 느껴도 잠은 줄 수 있어요",
+      "body": "건강한 성인 12명이 잠들기 6시간 전에 카페인 400mg을 먹자 잠이 1시간 넘게 줄었어요. 하지만 스스로는 알아차리지 못했습니다.",
+      "sources": [
+        3
+      ]
+    },
+    {
+      "type": "list",
+      "title": "250mL 한 잔에 든 카페인",
+      "items": [
+        "전문점 커피 132mg",
+        "커피음료 103mg",
+        "에너지음료 80mg",
+        "콜라 27mg"
+      ],
+      "sources": [
+        4
+      ]
+    },
+    {
+      "type": "number",
+      "value": "8.8시간",
+      "title": "커피 한 잔과 잠 사이의 간격",
+      "body": "카페인 107mg이 든 커피라면, 수면시간이 줄지 않게 최소 이만큼 띄우라는 분석이에요.",
+      "sources": [
+        2
+      ]
+    },
+    {
+      "type": "point",
+      "title": "많이 마실수록 더 일찍 멈추세요",
+      "body": "젊은 남성 23명 실험에서 100mg은 4시간 전에 먹어도 영향이 뚜렷하지 않았어요. 400mg을 한 번에 먹으면 12시간 전이라도 잠을 방해할 수 있었습니다.",
+      "sources": [
+        5
+      ]
+    },
+    {
+      "type": "closing",
+      "title": "커피 한 잔은 잠들기 9시간 전까지",
+      "body": "밤 11시에 잔다면 오후 2시가 마감이에요. 오늘 마지막 커피 시간을 정해 보세요.",
+      "sources": [
+        2
+      ]
+    }
+  ]
+}
