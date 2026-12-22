@@ -1,0 +1,11 @@
+# 비밀값
+.env
+.env.*
+!.env.example
+
+# 개인 로컬 설정
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.pyc
