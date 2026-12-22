@@ -1,0 +1,158 @@
+{
+  "claims": [
+    {
+      "card": 2,
+      "claim": "카페인은 졸음 신호를 막아요",
+      "verdict": "맞음",
+      "url": "https://www.sleepfoundation.org/nutrition/caffeine-and-sleep",
+      "note": "원문: Caffeine affects the brain by blocking adenosine receptors."
+    },
+    {
+      "card": 2,
+      "claim": "깨어 있는 동안 뇌에는 잠을 부르는 아데노신이 쌓여요.",
+      "verdict": "맞음",
+      "url": "https://www.sleepfoundation.org/nutrition/caffeine-and-sleep",
+      "note": "원문: adenosine builds up in the brain the longer you are awake"
+    },
+    {
+      "card": 2,
+      "claim": "카페인은 이 물질이 작용하는 자리를 막습니다.",
+      "verdict": "맞음",
+      "url": "https://www.sleepfoundation.org/nutrition/caffeine-and-sleep",
+      "note": "아데노신 수용체 차단을 쉽게 풀어 쓴 표현"
+    },
+    {
+      "card": 3,
+      "claim": "45분",
+      "verdict": "맞음",
+      "url": "https://eprints.leedsbeckett.ac.uk/id/eprint/9625",
+      "note": "초록: 총수면시간 45분 감소"
+    },
+    {
+      "card": 3,
+      "claim": "카페인을 먹으면 줄어드는 잠",
+      "verdict": "맞음",
+      "url": "https://eprints.leedsbeckett.ac.uk/id/eprint/9625",
+      "note": "총수면시간 감소를 가리키는 제목"
+    },
+    {
+      "card": 3,
+      "claim": "연구 24편을 종합한 평균이에요.",
+      "verdict": "맞음",
+      "url": "https://eprints.leedsbeckett.ac.uk/id/eprint/9625",
+      "note": "24 studies included in the analysis"
+    },
+    {
+      "card": 3,
+      "claim": "잠드는 데도 9분이 더 걸렸습니다.",
+      "verdict": "맞음",
+      "url": "https://eprints.leedsbeckett.ac.uk/id/eprint/9625",
+      "note": "an increase in sleep onset latency of 9 min"
+    },
+    {
+      "card": 4,
+      "claim": "못 느껴도 잠은 줄 수 있어요",
+      "verdict": "맞음",
+      "url": "https://aasm.org/late-afternoon-and-early-evening-caffeine-can-disrupt-sleep-at-night/",
+      "note": "객관적 수면시간은 줄었으나 참가자는 알아차리지 못함"
+    },
+    {
+      "card": 4,
+      "claim": "건강한 성인 12명이 잠들기 6시간 전에 카페인 400mg을 먹자 잠이 1시간 넘게 줄었어요.",
+      "verdict": "맞음",
+      "url": "https://aasm.org/late-afternoon-and-early-evening-caffeine-can-disrupt-sleep-at-night/",
+      "note": "12 healthy normal sleepers, 400mg, more than one hour 감소"
+    },
+    {
+      "card": 4,
+      "claim": "하지만 스스로는 알아차리지 못했습니다.",
+      "verdict": "맞음",
+      "url": "https://aasm.org/late-afternoon-and-early-evening-caffeine-can-disrupt-sleep-at-night/",
+      "note": "participants were unaware of this sleep disturbance. 원문은 suggest로 조금 약함"
+    },
+    {
+      "card": 5,
+      "claim": "250mL 한 잔에 든 카페인",
+      "verdict": "맞음",
+      "url": "https://www.mfds.go.kr/brd/m_629/view.do?seq=28",
+      "note": "네 음료 모두 250mL 기준"
+    },
+    {
+      "card": 5,
+      "claim": "전문점 커피 132mg",
+      "verdict": "맞음",
+      "url": "https://www.mfds.go.kr/brd/m_629/view.do?seq=28",
+      "note": "전문점커피(250㎖) 132㎎"
+    },
+    {
+      "card": 5,
+      "claim": "커피음료 103mg",
+      "verdict": "맞음",
+      "url": "https://www.mfds.go.kr/brd/m_629/view.do?seq=28",
+      "note": "커피음료(250㎖) 103㎎"
+    },
+    {
+      "card": 5,
+      "claim": "에너지음료 80mg",
+      "verdict": "맞음",
+      "url": "https://www.mfds.go.kr/brd/m_629/view.do?seq=28",
+      "note": "에너지음료(250㎖) 80㎎"
+    },
+    {
+      "card": 5,
+      "claim": "콜라 27mg",
+      "verdict": "맞음",
+      "url": "https://www.mfds.go.kr/brd/m_629/view.do?seq=28",
+      "note": "콜라(250㎖) 27㎎"
+    },
+    {
+      "card": 6,
+      "claim": "8.8시간",
+      "verdict": "맞음",
+      "url": "https://eprints.leedsbeckett.ac.uk/id/eprint/9625",
+      "note": "at least 8.8 h prior to bedtime"
+    },
+    {
+      "card": 6,
+      "claim": "카페인 107mg이 든 커피라면, 수면시간이 줄지 않게 최소 이만큼 띄우라는 분석이에요.",
+      "verdict": "맞음",
+      "url": "https://eprints.leedsbeckett.ac.uk/id/eprint/9625",
+      "note": "To avoid reductions in total sleep time, coffee (107 mg per 250 mL) should be consumed at least 8.8 h prior to bedtime."
+    },
+    {
+      "card": 7,
+      "claim": "많이 마실수록 더 일찍 멈추세요",
+      "verdict": "맞음",
+      "url": "https://academic.oup.com/sleep/article/48/4/zsae230/7815486",
+      "note": "100mg과 400mg의 결론과 일치"
+    },
+    {
+      "card": 7,
+      "claim": "젊은 남성 23명 실험에서 100mg은 4시간 전에 먹어도 영향이 뚜렷하지 않았어요.",
+      "verdict": "맞음",
+      "url": "https://academic.oup.com/sleep/article/48/4/zsae230/7815486",
+      "note": "남성 23명(25.3±5.0세). can be consumed up to 4 hours prior to bedtime"
+    },
+    {
+      "card": 7,
+      "claim": "400mg을 한 번에 먹으면 12시간 전이라도 잠을 방해할 수 있었습니다.",
+      "verdict": "맞음",
+      "url": "https://academic.oup.com/sleep/article/48/4/zsae230/7815486",
+      "note": "400 mg may negatively impact sleep when consumed as one dose within 12 hours of bedtime"
+    },
+    {
+      "card": 8,
+      "claim": "커피 한 잔은 잠들기 9시간 전까지",
+      "verdict": "맞음",
+      "url": "https://eprints.leedsbeckett.ac.uk/id/eprint/9625",
+      "note": "8.8시간을 올림한 값. 107mg/250mL 기준이며 더 진하거나 큰 커피에는 그대로 적용할 수 없음. 7장 실험과는 차이가 있음"
+    },
+    {
+      "card": 8,
+      "claim": "밤 11시에 잔다면 오후 2시가 마감이에요.",
+      "verdict": "맞음",
+      "url": "https://eprints.leedsbeckett.ac.uk/id/eprint/9625",
+      "note": "23시에서 9시간을 빼면 14시"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+name: 카드뉴스 주문
+
+on:
+  issues:
+    types: [opened, reopened]
+
+permissions: {}
+
+env:
+  ORDER_DIR: cardnews/issue-${{ github.event.issue.number }}
+
+jobs:
+  # 웹 자료를 읽는 작업이라 저장소 쓰기 권한을 주지 않는다.
+  make:
+    # 공개 저장소이므로 소유자가 직접 쓰고 직접 연 주문만 받는다.
+    if: >-
+      startsWith(github.event.issue.title, '[카드뉴스]') &&
+      github.event.issue.user.login == github.repository_owner &&
+      github.event.sender.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 한글 폰트와 Claude Code 설치
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-cjk-extra
+          npm install -g @anthropic-ai/claude-code@2.1.354
+
+      - name: 제작
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # 서브에이전트가 끝나기 전에 실행이 종료되지 않게 한다.
+          CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
+            echo "::error::CLAUDE_CODE_OAUTH_TOKEN 시크릿을 등록하세요."
+            exit 1
+          fi
+          rm -rf "$ORDER_DIR"
+          printf '%s\n' "$ISSUE_BODY" > order.md
+          claude -p "/cardnew order.md를 읽고 그 주문대로 만든다. '_No response_'는 비워 둔 항목이다. 저장 폴더: $ORDER_DIR" \
+            --allowedTools "Skill,Agent,Read,Glob,Grep,WebSearch,WebFetch,Edit(cardnews/**),Bash(node .claude/skills/cardnew/scripts/render.mjs *)" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: 결과 확인
+        run: |
+          for i in 1 2 3 4 5 6 7 8; do
+            if [ ! -s "$ORDER_DIR/0$i.png" ]; then
+              echo "::error::0$i.png가 만들어지지 않았습니다. 위 실행 요약에서 이유를 확인하세요."
+              exit 1
+            fi
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cards
+          path: ${{ env.ORDER_DIR }}
+          if-no-files-found: error
+
+  # Claude를 실행하지 않고, 만들어진 파일을 커밋하고 댓글로 올리기만 한다.
+  deliver:
+    needs: make
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: cards
+          path: ${{ runner.temp }}/cards
+
+      - name: 커밋하고 댓글로 납품
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+          SRC: ${{ runner.temp }}/cards
+        run: |
+          rm -rf "$ORDER_DIR" && mkdir -p "$ORDER_DIR"
+          for f in 0{1..8}.png cards.html cards.json factcheck.json research.md; do
+            cp "$SRC/$f" "$ORDER_DIR/$f"
+          done
+          for f in "$ORDER_DIR"/*.png; do
+            [ "$(file -b --mime-type "$f")" = image/png ] || { echo "::error::$f 는 PNG가 아닙니다."; exit 1; }
+          done
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$ORDER_DIR"
+          git diff --cached --quiet || git commit -q -m "카드뉴스 추가 (#$ISSUE)"
+          # 다른 주문이 먼저 올라갔으면 그 위에 다시 얹는다.
+          for try in 1 2 3; do
+            git pull -q --rebase origin "$BRANCH" && git push -q origin "HEAD:$BRANCH" && break
+            [ "$try" -lt 3 ] || exit 1
+            sleep 5
+          done
+
+          sha=$(git rev-parse HEAD)
+          {
+            echo "카드뉴스 8장이 완성되었습니다."
+            echo
+            # 댓글에서 멘션이나 링크로 동작하지 않게 기호를 뺀다.
+            jq -r '"핵심 메시지: " + (.message | gsub("[@<>\\[\\]`\\n]"; ""))' "$ORDER_DIR/cards.json"
+            echo
+            for i in 1 2 3 4 5 6 7 8; do
+              echo "<img src=\"https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$sha/$ORDER_DIR/0$i.png\" width=\"270\" alt=\"카드 $i\">"
+            done
+            echo
+            echo "[원본 이미지와 팩트체크 기록]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$sha/$ORDER_DIR)"
+          } > "$RUNNER_TEMP/comment.md"
+          gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/comment.md"
+          gh issue close "$ISSUE" --reason completed
+
+  report-failure:
+    needs: [make, deliver]
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: 실패 알림
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue comment "$ISSUE" --body "카드뉴스를 완성하지 못했습니다. [실행 기록]($RUN_URL)에서 이유를 확인한 뒤, 이슈를 닫았다가 다시 열면 재시도합니다."

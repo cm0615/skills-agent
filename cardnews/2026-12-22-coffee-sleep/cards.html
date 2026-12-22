@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>카드뉴스</title>
+<style>
+/* 8장을 옆으로 이으면 리본 하나가 된다. 글은 위쪽(y 100~850), 리본은 아래쪽(y 900~1210)만 쓴다. */
+:root { --deep:#1238a0; --pale:#e0e9ff; --ink:#0c1f56; --ribbon:#ffc531; }
+[data-palette=forest] { --deep:#0f4c3a; --pale:#dff0e6; --ink:#0b3327; --ribbon:#ff8fa3; }
+[data-palette=plum] { --deep:#5a1f5c; --pale:#f3e4f2; --ink:#37103a; --ribbon:#ff9f45; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { width:8640px; display:flex; font-family:'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif; }
+.card { position:relative; flex:none; width:1080px; height:1350px; overflow:hidden; background:var(--pale); color:var(--ink); }
+.dark { background:var(--deep); color:#fff; }
+.text { position:absolute; left:96px; top:104px; width:888px; height:750px; word-break:keep-all; overflow-wrap:anywhere; }
+h2 { font-size:84px; font-weight:900; line-height:1.24; letter-spacing:-.035em; text-wrap:balance; }
+p, li { font-size:44px; font-weight:500; line-height:1.58; letter-spacing:-.02em; text-wrap:pretty; }
+h2 + p { margin-top:44px; }
+.cover h2 { font-size:116px; line-height:1.17; }
+.cover p { font-size:46px; }
+.value { font-size:176px; font-weight:900; line-height:1.05; letter-spacing:-.055em; color:var(--deep); white-space:nowrap; margin-bottom:36px; }
+.number h2 { font-size:62px; }
+.number h2 + p { margin-top:28px; }
+ul { list-style:none; margin-top:48px; }
+li { font-weight:700; line-height:1.4; padding:25px 0; border-top:3px solid var(--deep); }
+li:last-child { border-bottom:3px solid var(--deep); }
+.list h2 { font-size:76px; }
+.ribbon { position:absolute; inset:0; }
+.ribbon path { fill:none; stroke:var(--ribbon); stroke-width:92; stroke-linecap:round; }
+.ribbon text { fill:var(--ink); font-size:46px; font-weight:900; text-anchor:middle; }
+.src { position:absolute; left:96px; bottom:52px; width:888px; font-size:25px; font-weight:500; line-height:1.45; word-break:keep-all; }
+</style>
+<body>
+<script id="data" type="application/json">{"topic":"커피는 몇 시까지 마셔도 될까","message":"커피 한 잔은 잠들기 9시간 전까지 마시자","palette":"forest","sources":[{"name":"Sleep Foundation","title":"Caffeine and Sleep","url":"https://www.sleepfoundation.org/nutrition/caffeine-and-sleep"},{"name":"Sleep Medicine Reviews(2023)","title":"The effect of caffeine on subsequent sleep: A systematic review and meta-analysis","url":"https://eprints.leedsbeckett.ac.uk/id/eprint/9625"},{"name":"미국수면의학회","title":"Late afternoon and early evening caffeine can disrupt sleep at night","url":"https://aasm.org/late-afternoon-and-early-evening-caffeine-can-disrupt-sleep-at-night/"},{"name":"식품의약품안전처","title":"식품통계로 알아보는 음료류 이야기","url":"https://www.mfds.go.kr/brd/m_629/view.do?seq=28"},{"name":"SLEEP(2024)","title":"Dose and timing effects of caffeine on subsequent sleep: a randomized clinical crossover trial","url":"https://academic.oup.com/sleep/article/48/4/zsae230/7815486"}],"cards":[{"type":"cover","title":"커피는 몇 시까지 마셔도 될까요?","body":"밤잠을 지키는 커피 마감 시간을 연구 결과로 알아봤어요.","sources":[]},{"type":"point","title":"카페인은 졸음 신호를 막아요","body":"깨어 있는 동안 뇌에는 잠을 부르는 아데노신이 쌓여요. 카페인은 이 물질이 작용하는 자리를 막습니다.","sources":[1]},{"type":"number","value":"45분","title":"카페인을 먹으면 줄어드는 잠","body":"연구 24편을 종합한 평균이에요. 잠드는 데도 9분이 더 걸렸습니다.","sources":[2]},{"type":"point","title":"못 느껴도 잠은 줄 수 있어요","body":"건강한 성인 12명이 잠들기 6시간 전에 카페인 400mg을 먹자 잠이 1시간 넘게 줄었어요. 하지만 스스로는 알아차리지 못했습니다.","sources":[3]},{"type":"list","title":"250mL 한 잔에 든 카페인","items":["전문점 커피 132mg","커피음료 103mg","에너지음료 80mg","콜라 27mg"],"sources":[4]},{"type":"number","value":"8.8시간","title":"커피 한 잔과 잠 사이의 간격","body":"카페인 107mg이 든 커피라면, 수면시간이 줄지 않게 최소 이만큼 띄우라는 분석이에요.","sources":[2]},{"type":"point","title":"많이 마실수록 더 일찍 멈추세요","body":"젊은 남성 23명 실험에서 100mg은 4시간 전에 먹어도 영향이 뚜렷하지 않았어요. 400mg을 한 번에 먹으면 12시간 전이라도 잠을 방해할 수 있었습니다.","sources":[5]},{"type":"closing","title":"커피 한 잔은 잠들기 9시간 전까지","body":"밤 11시에 잔다면 오후 2시가 마감이에요. 오늘 마지막 커피 시간을 정해 보세요.","sources":[2]}]}</script>
+<script>
+const data = JSON.parse(document.getElementById('data').textContent);
+document.documentElement.dataset.palette = data.palette;
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+// 장마다 [리본 조각(그 장의 왼쪽 끝이 x=0), 숫자 위치]. 이웃한 조각은 높이와 기울기가 같다.
+const SEG = [
+  ['M150 1000 C330 1000 330 1160 540 1160 C760 1160 800 960 1080 960', [150, 1000]],
+  ['C1300 960 1420 1150 1620 1150 C1820 1150 1940 1060 2160 1060', [1620, 1150]],
+  ['C2360 1060 2500 1190 2700 1190 a120 120 0 1 0 -120 -120 a120 120 0 0 0 120 120 C2900 1190 3040 1130 3240 1130', [2700, 950]],
+  ['C3460 1130 3560 960 3780 960 C4000 960 4100 1140 4320 1140', [3780, 960]],
+  ['C4540 1140 4640 1010 4860 1010 C5080 1010 5180 1080 5400 1080', [4860, 1010]],
+  ['C5600 1080 5740 1190 5940 1190 a120 120 0 1 0 -120 -120 a120 120 0 0 0 120 120 C6140 1190 6280 1000 6480 1000', [5940, 950]],
+  ['C6700 1000 6800 1150 7020 1150 C7240 1150 7340 970 7560 970', [7020, 1150]],
+  ['C7800 970 7860 1130 8080 1130 C8280 1130 8280 1010 8490 1010', [8490, 1010]],
+];
+const D = SEG.map(s => s[0]).join(' ');
+data.cards.forEach((c, i) => {
+  const card = el('section', '', `card ${c.type}` + (c.type === 'cover' || c.type === 'closing' ? ' dark' : ''));
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'ribbon');
+  svg.setAttribute('viewBox', `${i * 1080} 0 1080 1350`);
+  const path = document.createElementNS(NS, 'path');
+  path.setAttribute('d', D);
+  const n = document.createElementNS(NS, 'text');
+  n.setAttribute('x', SEG[i][1][0]); n.setAttribute('y', SEG[i][1][1] + 16);
+  n.textContent = i + 1;
+  svg.append(path, n);
+  const t = el('div', '', 'text');
+  if (c.value) t.append(el('div', c.value, 'value'));
+  t.append(el('h2', c.title));
+  if (c.body) t.append(el('p', c.body));
+  if (c.items) { const ul = el('ul'); c.items.forEach(x => ul.append(el('li', x))); t.append(ul); }
+  card.append(svg, t);
+  const names = c.type === 'closing' ? data.sources.map(s => s.name) : (c.sources || []).map(k => data.sources[k - 1].name);
+  if (names.length) card.append(el('div', '출처: ' + [...new Set(names)].join(', '), 'src'));
+  document.body.append(card);
+});
+// render.mjs가 읽는 넘침 검사 결과
+window.problems = () => [...document.querySelectorAll('.card')].flatMap((card, i) => {
+  const out = [], t = card.querySelector('.text'), v = card.querySelector('.value'), s = card.querySelector('.src');
+  if (t.scrollHeight > t.clientHeight) out.push(`${i + 1}장: 글이 ${t.scrollHeight - t.clientHeight}px 넘칩니다. 문구를 줄이세요.`);
+  if (v && v.scrollWidth > v.clientWidth) out.push(`${i + 1}장: value가 너무 깁니다.`);
+  if (s && s.offsetHeight > 80) out.push(`${i + 1}장: 출처가 두 줄을 넘습니다. 출처 name을 줄이세요.`);
+  return out;
+});
+</script>
+</body>
+</html>
